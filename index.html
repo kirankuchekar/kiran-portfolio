@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiran Kuchekar | Healthcare Data Analyst</title>
+<meta name="description" content="Kiran Kuchekar, Healthcare Data Analyst in Dallas-Fort Worth. BDS-trained, MS Health Data Analytics (UNT). Case studies in population health, NLP and cloud data pipelines.">
+<meta name="theme-color" content="#f6f3ec">
+<meta property="og:title" content="Kiran Kuchekar | Healthcare Data Analyst">
+<meta property="og:description" content="Case studies in population health analytics, NLP and cloud data pipelines, plus six years across clinical operations and insurance claims.">
+<meta property="og:image" content="heart-dashboard.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312312a'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23f6f3ec'%3EKK%3C/text%3E%3C/svg%3E">
+<style>
+/* Palette: ivory canvas, forest ink, emerald, amber and coral accents. No black, violet or blue.
+   Type: Apple system stack. Motion: scroll-linked hero tilt, masked image reveals, sticky case-study headers,
+   timeline fill, reading progress. Everything settles to static under prefers-reduced-motion. */
+:root{
+  color-scheme:light;
+  --bg:#f6f3ec;--panel:#fffdf8;--line:rgba(18,49,42,.1);--line2:rgba(18,49,42,.16);
+  --ink:#12312a;--ink2:#53655e;--ink3:#5f6d67;--em-ink:#0b6e54;
+  --emerald:#0f8a6a;--mint:#dcefe5;--amber:#f2a93b;--coral:#ef6a4c;--sand:#e9e1d1;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+::selection{background:var(--mint)}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,var(--emerald),var(--amber),var(--coral));z-index:30}
+
+.skip{position:absolute;left:12px;top:-60px;z-index:40;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px}.skip:focus{top:12px}
+/* Nav */
+header.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+header.nav.solid{background:rgba(246,243,236,.78);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:700;letter-spacing:-.01em;font-size:16px}
+.brand span{color:var(--ink2);font-weight:500}
+.nav nav{display:flex;gap:4px;align-items:center}
+.nav nav a{font-size:14px;color:var(--ink2);padding:8px 12px;border-radius:8px;transition:color .2s}
+.nav nav a:hover,.nav nav a.act{color:var(--ink)}
+.nav nav a.act{box-shadow:inset 0 -2px 0 var(--emerald);border-radius:0}
+.nav nav a.res{color:#fff;background:var(--em-ink);border-radius:999px;padding:8px 16px;font-weight:600;margin-left:8px;box-shadow:none}
+.nav nav a.res:hover{background:#085a44}
+@media(max-width:760px){.nav nav a:not(.res){display:none}.brand span{display:none}}
+
+/* Hero */
+.hero{padding:104px 0 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,88px);line-height:.98;letter-spacing:-.045em;margin:18px 0 8px;font-weight:700}
+.hero .role{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.02em;color:var(--em-ink);font-weight:600;margin:0 0 24px}
+.hero p.intro{font-size:18.5px;color:var(--ink2);max-width:46ch;margin:0 0 28px}
+.facts{list-style:none;padding:0;margin:0 0 32px;display:grid;gap:10px;font-size:15.5px}
+.facts li{display:flex;gap:12px;align-items:baseline}
+.facts li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--amber);transform:translateY(-2px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15.5px;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(18,49,42,.6)}
+.btn.s{border:1px solid var(--line2);background:var(--panel)}
+.btn.s:hover{transform:translateY(-2px)}
+.stage{perspective:1400px}
+.device{display:block;border-radius:22px;background:var(--panel);border:1px solid var(--line);padding:10px;box-shadow:0 50px 90px -50px rgba(18,49,42,.5),0 0 0 1px rgba(255,255,255,.6) inset;
+  transform:rotateX(calc(var(--t,1)*14deg)) rotateY(calc(var(--t,1)*-12deg)) translateY(calc(var(--t,1)*10px));transform-style:preserve-3d;transition:transform .15s linear;will-change:transform}
+.device .bar{display:flex;gap:6px;padding:6px 8px 12px}
+.device .bar i{width:9px;height:9px;border-radius:50%;background:var(--sand)}
+.device .bar i:nth-child(1){background:#f0a08d}.device .bar i:nth-child(2){background:#f5cf87}.device .bar i:nth-child(3){background:#9fd3bd}
+.device img{border-radius:12px}
+.caption{font-size:13.5px;color:var(--ink3);margin-top:16px;text-align:center}
+@media(max-width:960px){.device{transform:none!important}.hero{grid-template-columns:minmax(0,1fr);padding-top:120px;gap:40px}}
+
+/* Numbers band */
+.band{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:28px 0 0}
+.band div{padding:28px 22px;border-left:1px solid var(--line)}
+.band div:first-child{border-left:0;padding-left:0}
+.band b{display:block;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.band span{font-size:14px;color:var(--ink2);display:block;max-width:24ch}
+@media(max-width:820px){.band{grid-template-columns:1fr 1fr}.band div{padding:22px 16px}.band div:nth-child(3){border-left:0;padding-left:0}.band div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* Section heads */
+section{padding:110px 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.sh h2{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.035em;line-height:1.04;margin:12px 0 0}
+.sh p{color:var(--ink2);margin:0;max-width:52ch}
+@media(max-width:820px){.sh{grid-template-columns:1fr;gap:16px}section{padding:76px 0}}
+
+/* Case studies */
+.case{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;padding:56px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:0}
+.case .side{position:sticky;top:96px;align-self:start}
+.num{font-family:var(--mono);font-size:13px;color:var(--em-ink);letter-spacing:.08em}
+.case h3{font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-.03em;margin:10px 0 14px}
+.case .lead{color:var(--ink2);margin:0 0 24px;font-size:17px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:14.5px;margin:0 0 24px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta dt{color:var(--ink3);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.meta dd{margin:0}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.lk{font-weight:600;font-size:15px;color:var(--em-ink);display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid transparent;transition:border-color .2s}
+.lk:hover{border-color:currentColor}
+.lk svg{width:14px;height:14px}
+.body h4{font-size:13px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:36px 0 12px;font-weight:500}
+.body h4:first-child{margin-top:0}
+.body p{margin:0 0 14px}
+.body ul{margin:0 0 8px;padding-left:20px}
+.body li{margin:0 0 8px}
+.body li::marker{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding:0!important;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:start;margin:0}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--sans);color:var(--emerald);background:var(--mint);margin-top:1px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 10px}
+.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpis b{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.kpis span{font-size:13px;color:var(--ink2);line-height:1.35;display:block}
+figure{margin:18px 0 26px}
+.frame{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);cursor:zoom-in;position:relative}
+.frame img{transition:transform 1.1s var(--ease)}
+.frame:hover img{transform:scale(1.02)}
+figcaption{font-size:13.5px;color:var(--ink3);margin-top:10px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo figure{margin:0}
+.tw{overflow-x:auto;max-width:100%}table{width:100%;min-width:440px;border-collapse:collapse;font-size:14.5px;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--ink2);font-size:12.5px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+td.n,th.n{text-align:right}
+tr.sel td{font-weight:650}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:12px;padding:16px 18px;font-size:15px;color:var(--ink2)}
+.note b{color:var(--ink)}
+@media(max-width:960px){.case{grid-template-columns:minmax(0,1fr);gap:28px}.case .side{position:static}.kpis{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:340px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:40px}.btn{padding:0 16px;font-size:14.5px}.band b{font-size:26px}}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}.duo{grid-template-columns:1fr}}
+
+/* Pipeline diagram */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:8px 0 18px;position:relative}
+.pipe .st{position:relative;padding:16px 14px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-right:18px}
+.pipe .st:last-child{margin-right:0}
+.pipe .st:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:18px;height:2px;background:var(--line2);transform-origin:0 50%;transform:scaleX(0);transition:transform .6s var(--ease);transition-delay:calc(var(--i)*.18s + .3s)}
+.pipe.in .st::after{transform:scaleX(1)}
+.pipe .st{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i)*.18s)}
+.pipe.in .st{opacity:1;transform:none}
+.pipe .st b{display:block;font-size:15px;margin:6px 0 4px}
+.pipe .st span{font-size:13px;color:var(--ink2);display:block;line-height:1.4}
+.pipe .st i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink2)}.pipe .st{border-top:3px solid var(--c,var(--emerald))}
+@media(max-width:700px){.pipe{grid-template-columns:1fr 1fr;gap:12px}.pipe .st{margin:0}.pipe .st::after{display:none}}
+
+/* More work */
+.more{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.mini h3{font-size:22px;letter-spacing:-.02em;margin:8px 0 8px;line-height:1.2}
+.mini p{color:var(--ink2);margin:0;font-size:15.5px}
+@media(max-width:760px){.more{grid-template-columns:1fr}}
+
+/* Experience */
+.tl{position:relative;padding-left:40px}
+.tl::before,.tl .fill{content:"";position:absolute;left:9px;top:8px;width:2px;border-radius:2px}
+.tl::before{bottom:8px;background:var(--sand)}
+.tl .fill{height:var(--p,0%);background:linear-gradient(var(--emerald),var(--amber),var(--coral))}
+.job{position:relative;display:grid;grid-template-columns:230px 1fr;gap:36px;padding:0 0 52px}
+.job::before{content:"";position:absolute;left:-40px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--sand);transition:border-color .5s,box-shadow .5s}
+.job.on::before{border-color:var(--emerald);box-shadow:0 0 0 6px rgba(15,138,106,.12)}
+.job .when{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--ink2);line-height:1.7;padding-top:4px}
+.job h3{font-size:clamp(20px,2.1vw,25px);letter-spacing:-.02em;margin:0 0 2px;line-height:1.25}
+.job .org{color:var(--ink2);margin-bottom:14px}
+.job ul{margin:0 0 14px;padding-left:20px;max-width:78ch}
+.job li{margin-bottom:8px}
+.job li::marker{color:var(--amber)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;padding:5px 11px;border-radius:999px;background:rgba(18,49,42,.06)}
+@media(max-width:820px){.job{grid-template-columns:1fr;gap:6px}.tl{padding-left:32px}.job::before{left:-32px}}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.sk{padding:28px 24px 28px 0;border-right:1px solid var(--line)}
+.sk+.sk{padding-left:24px}
+.sk:last-child{border-right:0}
+.sk h3{font-size:18px;margin:10px 0 14px;letter-spacing:-.01em}
+.sk ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:15.5px}
+.sk li small{color:var(--ink3);font-size:13px}
+@media(max-width:900px){.skills{grid-template-columns:1fr 1fr}.sk:nth-child(2){border-right:0}.sk:nth-child(3){padding-left:0}.sk:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:520px){.skills{grid-template-columns:1fr}.sk{border-right:0!important;padding-left:0!important}.sk+.sk{border-top:1px solid var(--line)}}
+
+/* About */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+.about .pull{font-size:clamp(24px,2.6vw,32px);line-height:1.32;letter-spacing:-.02em;font-weight:600;margin:12px 0 0}
+.about p{color:var(--ink2);margin:0 0 16px}
+.edu{margin-top:28px;border-top:1px solid var(--line)}
+.edu div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.edu b{font-weight:650}
+.edu span{color:var(--ink2);font-size:15px}
+.edu em{font-style:normal;font-family:var(--mono);font-size:12.5px;color:var(--ink2);white-space:nowrap}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:24px}}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding:90px 0;border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.035em;line-height:1.04;margin:12px 0 14px}
+.contact p{color:var(--ink2);margin:0}
+.clist{display:grid;border-top:1px solid var(--line)}
+.clist a{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-size:17px;transition:padding .3s var(--ease),color .3s}
+.clist a span{color:var(--ink3);font-size:14px}
+.clist a:hover{padding-left:8px;color:var(--emerald)}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+.clist a{gap:12px;overflow-wrap:anywhere}
+footer{padding:26px 0 44px;color:var(--ink3);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+
+/* Portrait */
+.portrait{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1/1.02;isolation:isolate}
+.halo{position:absolute;left:8%;right:8%;top:8%;aspect-ratio:1;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle at 50% 45%,#fffdf8 0 30%,transparent 31%),conic-gradient(from var(--h,0deg),#bfe6d3,#f8dcae,#f6c2b3,#d6eedf,#bfe6d3);
+  filter:saturate(1.05);animation:spin 28s linear infinite}
+.halo::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(246,243,236,0) 55%,rgba(246,243,236,.55) 70%,var(--bg) 72%)}
+.halo::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px solid var(--line2);border-style:dashed;opacity:.7}
+@property --h{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--h:360deg}}
+.portrait img{position:absolute;inset:auto 0 0 0;width:100%;height:auto;transform:translateY(var(--py,0px));
+  -webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
+.badge{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.3;
+  background:rgba(255,253,248,.72);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:0 16px 36px -20px rgba(18,49,42,.45);animation:bob 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.badge b{display:block;font-size:15px}
+.badge span{color:var(--ink2)}
+.badge .ic{min-width:30px;padding:0 6px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font-weight:700;font-size:12px;color:#fff;background:var(--c)}
+.b1{left:-4%;top:22%;--c:var(--emerald)}
+.b2{right:-6%;top:44%;--c:var(--amber);--dl:-2s}
+.b3{left:2%;bottom:12%;--c:var(--coral);--dl:-4s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(min-width:961px){.portrait{margin-top:-30px}}
+@media(max-width:960px){.portrait{width:min(100%,420px)}.b1{left:0}.b2{right:0}}
+@media(max-width:960px){.portrait{order:-1;width:min(70%,280px);margin:0 auto -8px}.hero{padding-top:92px;gap:12px}}
+@media(max-width:600px){.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.seg::-webkit-scrollbar{display:none}.seg button{white-space:nowrap}.kpis div{display:flex;align-items:baseline;gap:12px}.kpis b{min-width:64px}.b2{display:none}.badge{font-size:12px;padding:8px 10px}.badge b{font-size:13.5px}.b1{top:6%;left:0}.b3{bottom:6%}.seg{border-radius:18px!important}}
+
+/* Hiring lens */
+.lens{margin:64px 0 0;padding:22px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+.lens .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border-radius:999px;background:rgba(18,49,42,.05)}
+.seg button{font:inherit;font-size:14.5px;border:0;background:transparent;color:var(--ink2);padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .3s var(--ease),color .3s,box-shadow .3s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 4px 14px -6px rgba(18,49,42,.35)}
+.copy{margin-left:auto;font:inherit;font-size:13.5px;border:1px solid var(--line2);background:transparent;color:var(--ink2);padding:8px 14px;border-radius:999px;cursor:pointer}
+.copy:hover{color:var(--ink)}
+.fit{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.fit.open{grid-template-rows:1fr}
+.fit>div{overflow:hidden}
+.fit .in2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:18px}
+.fit .pt{padding:16px;border-radius:14px;background:var(--bg);font-size:15px;line-height:1.45;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i)*.08s + .15s)}
+.fit.open .pt{opacity:1;transform:none}
+.fit .pt i{display:block;width:18px;height:3px;border-radius:3px;background:var(--emerald);margin-bottom:10px}
+@media(max-width:820px){.fit .in2{grid-template-columns:1fr}.copy{margin-left:0}}
+.cases{display:flex;flex-direction:column}
+.case{transition:opacity .5s}
+body[data-role] .job li{transition:opacity .4s,background .4s}
+body[data-role] .job li.dim{opacity:.42}
+body[data-role] .job li.hit{background:linear-gradient(90deg,rgba(242,169,59,.18),transparent 70%);border-radius:6px}
+.rel{display:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--emerald);background:var(--mint);padding:4px 9px;border-radius:999px;margin-left:10px;vertical-align:middle}
+body[data-role] .case.top .rel{display:inline-block}
+
+/* Ask palette */
+.askbtn{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);padding:7px 12px;border-radius:999px;cursor:pointer;margin-left:6px}
+.askbtn kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);border-radius:5px;padding:1px 5px;color:var(--ink3)}
+.askbtn:hover{color:var(--ink)}
+@media(max-width:760px){.askbtn kbd{display:none}}
+.pal{position:fixed;inset:0;z-index:60;display:grid;place-items:start center;padding:12vh 16px 16px;background:rgba(246,243,236,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
+.pal.open{opacity:1;pointer-events:auto}
+.pbox{width:min(680px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 40px 90px -40px rgba(18,49,42,.55);overflow:hidden;transform:translateY(-10px) scale(.98);transition:transform .35s var(--ease)}
+.pal.open .pbox{transform:none}
+.pin{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.pin svg{width:20px;height:20px;color:var(--emerald);flex:none}
+.pin input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:18px;color:var(--ink)}
+.pin input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}.pin input::placeholder{color:var(--ink3)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;padding:14px 20px 4px}
+.sugg button{font:inherit;font-size:13px;border:1px solid var(--line2);background:transparent;color:var(--ink2);padding:6px 12px;border-radius:999px;cursor:pointer}
+.sugg button:hover{color:var(--ink);background:var(--bg)}
+.res{max-height:52vh;overflow:auto;padding:8px 10px 12px}
+.res a{display:block;padding:14px 12px;border-radius:14px;transition:background .2s}
+.res a:hover,.res a.on{background:var(--bg)}
+.res b{display:block;font-size:15.5px;margin-bottom:3px}
+.res span{display:block;font-size:14.5px;color:var(--ink2);line-height:1.45}
+.res em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald)}
+.res mark{background:rgba(242,169,59,.3);color:inherit;border-radius:3px}
+.empty{padding:22px 12px;color:var(--ink2);font-size:15px}
+.pfoot{padding:10px 20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+.flash{animation:flash 1.8s var(--ease)}
+@keyframes flash{0%,40%{box-shadow:0 0 0 6px rgba(242,169,59,.45);background:rgba(242,169,59,.12)}100%{box-shadow:0 0 0 0 rgba(242,169,59,0)}}
+
+/* Dashboard sheet */
+.sheet{position:fixed;inset:0;z-index:55;background:rgba(246,243,236,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:3vh 3vw;opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet .win{width:min(1280px,100%);height:min(92vh,1000px);background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 50px 100px -40px rgba(18,49,42,.55);transform:translateY(24px);transition:transform .45s var(--ease)}
+.sheet.open .win{transform:none}
+.sheet .top{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.sheet .top b{flex:1}
+.sheet .top a,.sheet .top button{font:inherit;font-size:13.5px;border:1px solid var(--line2);background:transparent;padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.sheet iframe{flex:1;border:0;width:100%;background:var(--bg)}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--panel);box-shadow:0 10px 24px -12px rgba(18,49,42,.5);margin-bottom:18px}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(246,243,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:4vw;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.open{opacity:1;pointer-events:auto;cursor:zoom-out}
+.lb img{max-height:88vh;width:auto;border-radius:14px;box-shadow:0 40px 80px -30px rgba(18,49,42,.45);transform:scale(.96);transition:transform .4s var(--ease)}
+.lb.open img{transform:none}
+
+/* Reveal motion */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.mask{clip-path:inset(0 0 100% 0 round 16px);transition:clip-path 1.2s var(--ease)}
+.mask.in{clip-path:inset(0 0 0 0 round 16px)}
+.mask img{transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.mask.in img{transform:none}
+.mask.in:hover img{transform:scale(1.02)}
+@media(prefers-reduced-motion:reduce){
+  .halo,.badge{animation:none!important}.portrait img{transform:none}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .rv{opacity:1;transform:none}.mask{clip-path:none}.mask img{transform:none}.device{transform:none}
+  .pipe .st{opacity:1;transform:none}.pipe .st::after{transform:scaleX(1)}html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kiran Kuchekar","jobTitle":"Healthcare Data Analyst","address":{"@type":"PostalAddress","addressLocality":"Dallas-Fort Worth","addressRegion":"TX","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of North Texas"},{"@type":"CollegeOrUniversity","name":"Krishna Institute of Medical Sciences"}],"email":"mailto:kirankuchekar0@gmail.com","sameAs":["https://www.linkedin.com/in/kirankuchekar","https://github.com/kirankuchekar"],"knowsAbout":["Healthcare data analytics","SQL","Python","Power BI","Tableau","Revenue cycle","Population health"]}</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to case studies</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Kiran Kuchekar <span>&nbsp;Healthcare Data Analyst</span></a>
+    <nav aria-label="Primary">
+      <a href="#work">Case studies</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="res" href="Kiran_Kuchekar_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow rv">Dallas-Fort Worth, Texas</div>
+      <h1 class="rv" style="--d:.05s">Kiran Kuchekar</h1>
+      <p class="role rv" style="--d:.1s">Healthcare Data Analyst</p>
+      <p class="intro rv" style="--d:.15s">I trained as a dentist, then spent six years in clinical operations, dental insurance claims and analytics across India, Canada and the U.S. I hold an MS in Health Data Analytics from the University of North Texas and work in SQL, Python, Power BI and Tableau.</p>
+      <div class="btns rv" style="--d:.25s">
+        <a class="btn p" href="#work">View case studies</a>
+        <a class="btn s" href="Kiran_Kuchekar_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
+      </div>
+    </div>
+    <div class="portrait rv" style="--d:.15s" id="portrait">
+      <div class="halo" aria-hidden="true"></div>
+      <img src="kiran-portrait.webp" alt="Portrait of Kiran Kuchekar" width="900" height="903" fetchpriority="high">
+    </div>
+  </div>
+
+  <div class="band rv">
+    <div><b data-n="6" data-s="+">6+</b><span>years across clinical operations, claims and analytics</span></div>
+    <div><b data-n="1200" data-c="1">1,200</b><span>patients a month in the practice I ran operations for</span></div>
+    <div><b data-n="98" data-s="%">98%</b><span>first-pass acceptance on 80 insurance claims a week</span></div>
+    <div><b data-n="4">4</b><span>analysts I lead at Spex on pricing and product analytics</span></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sh">
+      <div><div class="eyebrow rv">Case studies</div><h2 class="rv">Selected projects</h2></div>
+      <p class="rv">Each project lists the question, the data, what I did and what the data showed. Figures were recomputed from the source data, and known limitations are stated.</p>
+    </div>
+
+      <div class="lens rv" id="lens" style="margin:0 0 56px">
+    <div class="row">
+      <span class="eyebrow">Hiring for</span>
+      <div class="seg" role="group" aria-label="Tailor this page to a role">
+        <button type="button" data-role="" aria-pressed="true">All roles</button>
+        <button type="button" data-role="hda" aria-pressed="false">Healthcare Data Analyst</button>
+        <button type="button" data-role="cda" aria-pressed="false">Clinical Data Analyst</button>
+        <button type="button" data-role="rcm" aria-pressed="false">Revenue Cycle</button>
+        <button type="button" data-role="hba" aria-pressed="false">Healthcare BA</button>
+      </div>
+      <button class="copy" id="copyLink" type="button">Copy link to this view</button>
+    </div>
+    <div class="fit" id="fit"><div><div class="in2" id="fitPts"></div></div></div>
+  </div>
+
+    <div class="cases" id="cases">
+    <!-- Case 1 -->
+    <article class="case" id="heart">
+      <div class="side">
+        <div class="num rv">01 / Population health<span class="rel">Most relevant</span></div>
+        <h3 class="rv">Heart disease mortality disparities in the U.S., 2020</h3>
+        <p class="lead rv">Where are heart disease death rates highest, and which groups carry the greatest burden? A dashboard for public health leaders deciding where to target prevention.</p>
+        <dl class="meta rv">
+          <dt>Role</dt><dd>Data cleaning, analysis and dashboard design</dd>
+          <dt>Data</dt><dd>CDC Interactive Atlas of Heart Disease and Stroke (NVSS), 78,792 rows: nation, states, territories and 3,000+ counties, by sex and race/ethnicity</dd>
+          <dt>Tools</dt><dd>Tableau, Python (pandas, matplotlib), JavaScript for the web version</dd>
+        </dl>
+        <div class="links rv">
+          <button class="lk" type="button" id="dashOpen" style="font:inherit;font-weight:600;background:none;border:0;padding:0;cursor:pointer">Explore the dashboard here</button>
+          <a class="lk" href="heart-disease.html" target="_blank" rel="noopener">Open in new tab <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="lk" href="https://github.com/kirankuchekar/Heart-Disease-Mortality-Disparities-in-the-United-States-for-2020" target="_blank" rel="noopener">GitHub repository</a>
+        </div>
+      </div>
+      <div class="body">
+        <h4 class="rv">Results at a glance</h4>
+        <div class="kpis rv">
+          <div><b>2.1x</b><span>Oklahoma (478) vs. Minnesota (231) per 100,000</span></div>
+          <div><b>1.64x</b><span>Male vs. female rate, higher in all 50 states and DC</span></div>
+          <div><b>431</b><span>Black adults, highest national rate (U.S. 326)</span></div>
+        </div>
+        <figure><div class="frame mask"><img src="heart-dashboard.webp" alt="State tile map with the five darkest states in the South, and a ranked dot plot" loading="lazy" width="1180" height="595"></div>
+          <figcaption>All groups, both sexes. The five highest-rate states are Oklahoma, Mississippi, Alabama, Arkansas and Louisiana.</figcaption></figure>
+
+        <h4 class="rv">Data handling and design</h4>
+        <ol class="steps rv">
+          <li>44,362 of 78,792 rows (56%) are suppressed by the CDC for small counts. They are treated as missing, not filled with an average, so small groups are not distorted.</li>
+          <li>Rates per 100,000 cannot be added, so state comparisons use the average age-adjusted rate.</li>
+          <li>State rankings cover the 50 states and DC; territories are excluded because several have incomplete data.</li>
+          <li>Sex and race/ethnicity filters update the map, ranking and male vs. female chart together.</li>
+          <li>Every published figure is recomputed in Python from the same data extract.</li>
+        </ol>
+
+        <h4 class="rv">What the data shows</h4>
+        <figure><div class="frame mask"><img src="heart-black.webp" alt="Dashboard filtered to Black adults: Oklahoma highest at 593, Maine lowest at 226" loading="lazy" width="1180" height="595"></div>
+          <figcaption>Filtered to Black adults: Oklahoma reaches 593 per 100,000, and the state gap widens to 2.6x. Gray tiles are CDC-suppressed.</figcaption></figure>
+        <div class="duo">
+          <figure><div class="frame mask"><img src="heart-race.webp" alt="Bar chart of national rates by race and ethnicity, Black adults highest at 431" loading="lazy" width="1400" height="723"></div>
+            <figcaption>Black adults had the highest rate of any group in 29 of 49 states with data.</figcaption></figure>
+          <figure><div class="frame mask"><img src="heart-sex.webp" alt="Dumbbell chart comparing male and female rates in high-rate states" loading="lazy" width="1400" height="900"></div>
+            <figcaption>Men die of heart disease at higher rates in every state and DC.</figcaption></figure>
+        </div>
+        <div class="note rv"><b>Why it matters:</b> the burden is concentrated by region, sex and race at the same time. A program aimed only at the South would miss high Black mortality in Michigan (557) and Nevada (556).</div>
+      </div>
+    </article>
+
+    <!-- Case 2 -->
+    <article class="case" id="storm">
+      <div class="side">
+        <div class="num rv">02 / Cloud data engineering<span class="rel">Most relevant</span></div>
+        <h3 class="rv">American Red Cross: storm damage and alert analysis</h3>
+        <p class="lead rv">Where should the Red Cross pre-position disaster relief? A cloud pipeline joining 75 years of NOAA storm history with live National Weather Service alerts.</p>
+        <dl class="meta rv">
+          <dt>Role</dt><dd>Data analysis, visualization, research and interpretation, presentation</dd>
+          <dt>Team</dt><dd>6 analysts, University of North Texas, Spring 2025</dd>
+          <dt>Data</dt><dd>NOAA Storm Events 1950 to 2024 (2.9M records, 50 fields); NWS alerts API 2025 (500 records)</dd>
+          <dt>Tools</dt><dd>GCP Cloud Storage and Dataproc, BigQuery, Apache Spark, Apache Hive, OpenRefine, Tableau</dd>
+        </dl>
+        <div class="links rv"><a class="lk" href="https://github.com/kirankuchekar/redcross-storm-analysis" target="_blank" rel="noopener">GitHub repository <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      </div>
+      <div class="body">
+        <h4 class="rv">Pipeline</h4>
+        <div class="pipe" data-pipe>
+          <div class="st" style="--i:0;--c:var(--emerald)"><i>01</i><b>Collect</b><span>NOAA history plus live NWS alerts</span></div>
+          <div class="st" style="--i:1;--c:#5aa86a"><i>02</i><b>Refine</b><span>OpenRefine: gaps, formats, derived fields. 1M rows, 28 fields kept</span></div>
+          <div class="st" style="--i:2;--c:var(--amber)"><i>03</i><b>Store</b><span>GCP buckets with role-based access</span></div>
+          <div class="st" style="--i:3;--c:var(--coral)"><i>04</i><b>Analyze</b><span>BigQuery, Spark and Hive on Dataproc</span></div>
+        </div>
+        <h4 class="rv">Findings</h4>
+        <ul class="rv">
+          <li><b>Tornado property damage concentrates in the South and Midwest</b>, led by Missouri, Alabama, Oklahoma and Texas.</li>
+          <li><b>Recommended aid allocation:</b> Missouri and Alabama on damage; Georgia on housing replacement cost.</li>
+          <li><b>Live alerts:</b> "Immediate, Severe" was the most common alert type in the NWS sample, and most called for shelter, so shelter readiness should come first.</li>
+        </ul>
+        <h4 class="rv">Engine comparison</h4>
+        <div class="kpis rv">
+          <div><b>16.0s</b><span>Spark average per query (static, 1M rows)</span></div>
+          <div><b>19.7s</b><span>Hive average per query</span></div>
+          <div><b>19%</b><span>Faster on average, but slower on 1 of 6 queries</span></div>
+        </div>
+        <figure><div class="frame mask"><img src="storm.webp" alt="Grouped bars of Hive vs. Spark query times for six queries" loading="lazy" width="1400" height="900"></div>
+          <figcaption>On the live dataset (5 queries) Spark averaged 6.7s against Hive's 7.7s. Single runs per query, so indicative rather than a formal benchmark.</figcaption></figure>
+        <div class="note rv"><b>Corrections to the published version:</b> a duplicated sixth query was removed from the streaming table, the damage map is labeled as tornado-only, and predictive modeling is listed as a proposed next step, not completed work.</div>
+      </div>
+    </article>
+
+    <!-- Case 3 -->
+    <article class="case" id="sentiment">
+      <div class="side">
+        <div class="num rv">03 / Natural language processing<span class="rel">Most relevant</span></div>
+        <h3 class="rv">Sentiment analysis of 568,454 product reviews</h3>
+        <p class="lead rv">Can review text flag unhappy customers reliably? Two classifiers compared on Amazon Fine Food Reviews, with attention to the classes that accuracy hides.</p>
+        <dl class="meta rv">
+          <dt>Context</dt><dd>Group project, ADTA 5320 Big Data Analytics, UNT, Fall 2025</dd>
+          <dt>Data</dt><dd>Amazon Fine Food Reviews (Stanford SNAP), 568,454 reviews, 1999 to 2012</dd>
+          <dt>Tools</dt><dd>Python, pandas, NLTK, scikit-learn (TF-IDF, Logistic Regression, Naive Bayes), matplotlib, seaborn</dd>
+        </dl>
+        <div class="links rv"><a class="lk" href="https://github.com/kirankuchekar/Sentiment-Analysis-of-Product-Reviews-for-E-commerce" target="_blank" rel="noopener">GitHub repository <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      </div>
+      <div class="body">
+        <h4 class="rv">Method</h4>
+        <div class="pipe" data-pipe>
+          <div class="st" style="--i:0;--c:var(--emerald)"><i>01</i><b>Label</b><span>4-5 stars positive, 3 neutral, 1-2 negative</span></div>
+          <div class="st" style="--i:1;--c:#5aa86a"><i>02</i><b>Clean</b><span>HTML, URLs, contractions, stop words, lemmatization</span></div>
+          <div class="st" style="--i:2;--c:var(--amber)"><i>03</i><b>Features</b><span>TF-IDF unigrams and bigrams, 15,000 terms</span></div>
+          <div class="st" style="--i:3;--c:var(--coral)"><i>04</i><b>Model</b><span>Stratified 80/20 split, two classifiers</span></div>
+        </div>
+        <figure><div class="frame mask"><img src="sentiment-ratings.webp" alt="Bar chart: 63.9% of reviews are 5 stars" loading="lazy" width="1400" height="864"></div>
+          <figcaption>78% of reviews are positive, so a model that always says "positive" already scores about 78% accuracy.</figcaption></figure>
+        <h4 class="rv">Results on 113,691 held-out reviews</h4>
+        <div class="tw rv" tabindex="0" role="region" aria-label="Model results table, scrolls sideways on small screens"><table>
+          <thead><tr><th>Model</th><th class="n">Accuracy</th><th class="n">Macro F1</th><th class="n">Negative recall</th><th class="n">Neutral recall</th></tr></thead>
+          <tbody>
+            <tr class="sel"><td>Logistic Regression</td><td class="n">87.9%</td><td class="n">0.66</td><td class="n">71%</td><td class="n">19%</td></tr>
+            <tr><td>Multinomial Naive Bayes</td><td class="n">83.9%</td><td class="n">0.52</td><td class="n">44%</td><td class="n">4%</td></tr>
+          </tbody>
+        </table></div>
+        <figure><div class="frame mask"><img src="sentiment.webp" alt="Recall by class for both models; neutral recall is low" loading="lazy" width="1400" height="900"></div>
+          <figcaption>Logistic Regression was selected: it finds 71% of negative reviews against 44% for Naive Bayes.</figcaption></figure>
+        <div class="note rv"><b>Limitations stated:</b> neutral reviews are poorly detected (19% recall), and duplicate reviews across product variants should be removed before splitting. Next steps are class weighting and reporting macro F1 as the headline metric.</div>
+      </div>
+    </article>
+
+    </div>
+
+    <div class="more">
+      <div class="mini rv"><div class="eyebrow">Health system strategy</div><h3>JPS Health Network marketing strategy</h3><p>Market analysis that identified underserved patient segments to inform outreach for a satellite clinic.</p></div>
+      <div class="mini rv" style="--d:.08s"><div class="eyebrow">Publication, 2015</div><h3>Journal of PEARLDENT</h3><p>Comparative evaluation of topical 1% clotrimazole and 1% chlorhexidine digluconate in the management of denture stomatitis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sh">
+      <div><div class="eyebrow rv">Experience</div><h2 class="rv">Work history</h2></div>
+      <p class="rv">Clinical operations and claims work first, analytics throughout. Tools listed are the ones used in each role.</p>
+    </div>
+    <div class="tl" id="tl"><div class="fill"></div>
+      <div class="job rv">
+        <div class="when">Oct 2026 to Present<br>New York, NY (Remote)</div>
+        <div>
+          <h3>Data Business Intelligence Analyst Intern</h3><div class="org">Sports Excitement LLC (Spex), youth athlete platform</div>
+          <ul>
+            <li data-r="hda hba">Lead a 4-analyst team delivering pricing, product and growth analytics for a COPPA and FERPA compliant platform.</li>
+            <li data-r="hba rcm hda">Set a $20 price point from parent spend (about $200 per child a year) and competitor data, supporting a 5,000-user waitlist.</li>
+            <li data-r="hda hba">Build Power BI dashboards from Python-cleaned data; analyze GA4 and GCP traffic for acquisition and market positioning.</li>
+            <li data-r="hba">Review PostHog heatmaps and Sentry sessions, write ClickUp user stories and support the AI chatbot with analysis.</li>
+          </ul>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">Python</span><span class="tag">GA4</span><span class="tag">GCP</span><span class="tag">PostHog</span><span class="tag">Sentry</span><span class="tag">ClickUp</span></div>
+        </div>
+      </div>
+      <div class="job rv">
+        <div class="when">Jul 2025 to May 2026<br>Denton, TX</div>
+        <div>
+          <h3>Graduate Student Assistant, Media Library</h3><div class="org">University of North Texas</div>
+          <ul>
+            <li data-r="hda hba">Increased patrons served per shift by 20% by tracking before-and-after service data and refining workflows.</li>
+            <li data-r="hda hba">Built Power BI usage dashboards for the Head Librarian and Services Manager to guide department funding.</li>
+            <li data-r="">Maintained Excel checkout logs, managed bookings and tech support, and reorganized the collection by genre.</li>
+          </ul>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">Excel</span></div>
+        </div>
+      </div>
+      <div class="job rv">
+        <div class="when">Mar 2021 to Aug 2024<br>Maharashtra, India</div>
+        <div>
+          <h3>Clinical Operations and Data Manager</h3><div class="org">Dr. Patil's Happident Dental Clinic, 4 chairs, 14 staff</div>
+          <ul>
+            <li data-r="hda cda rcm">Cut monthly reporting from 1 week to 2 days by automating manual compilation in Excel and Power BI.</li>
+            <li data-r="cda hda">Increased returning patients 20% per month by analyzing retention and no-show trends to shape engagement.</li>
+            <li data-r="cda rcm">Managed operations and Practo patient data for a practice serving 1,200 patients a month.</li>
+            <li data-r="cda">Improved appointment completion, wait times, new patient volume and revisits by acting on dashboard findings.</li>
+            <li data-r="hda cda hba">Standardized KPI definitions and reporting logic into a single source of truth for the owner and staff.</li>
+          </ul>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Practo</span><span class="tag">KPI design</span></div>
+        </div>
+      </div>
+      <div class="job rv">
+        <div class="when">Sep 2020 to Dec 2020<br>Ontario, Canada</div>
+        <div>
+          <h3>Dental Services Administrator</h3><div class="org">Jamshaid Ali Imran Dentistry Professional Corp.</div>
+          <ul>
+            <li data-r="rcm">Maintained a 98% first-pass acceptance rate on 80 claims a week to Sun Life, Manulife and Green Shield via Paradigm.</li>
+            <li data-r="rcm">Reconciled rejected and unpaid claims with insurers to recover reimbursements, protecting patient data under PHIPA.</li>
+            <li data-r="cda rcm">Ran appointment reminder calls and missed-visit follow-ups to protect schedule utilization and retention.</li>
+          </ul>
+          <div class="tags"><span class="tag">Paradigm</span><span class="tag">Claims</span><span class="tag">PHIPA</span></div>
+        </div>
+      </div>
+      <div class="job rv">
+        <div class="when">Jan 2017 to Apr 2019<br>India</div>
+        <div>
+          <h3>Healthcare Data and Clinical Coordinator</h3><div class="org">Smile Landmark Dental Center</div>
+          <ul>
+            <li data-r="cda">Reduced emergency visits 30% by monitoring preventive care follow-ups and visit patterns in Excel.</li>
+            <li data-r="cda hba">Improved patient satisfaction 20% and cut waiting time 10% by tracking feedback and wait times.</li>
+            <li data-r="cda">Coordinated patient scheduling and clinical workflows between the dentist and front office.</li>
+          </ul>
+          <div class="tags"><span class="tag">Excel</span><span class="tag">Patient experience</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sh">
+      <div><div class="eyebrow rv">Skills</div><h2 class="rv">Tools and domain knowledge</h2></div>
+      <p class="rv">Grouped by how I use them. EHR systems are marked by level of experience.</p>
+    </div>
+    <div class="skills rv">
+      <div class="sk"><div class="eyebrow">01</div><h3>Data and BI</h3><ul><li>SQL (MySQL, BigQuery)</li><li>Python (pandas, scikit-learn, NLTK)</li><li>Power BI</li><li>Tableau and Tableau Prep</li><li>Excel</li><li>Apache Spark, Hive</li><li>OpenRefine</li></ul></div>
+      <div class="sk"><div class="eyebrow">02</div><h3>Methods</h3><ul><li>ETL and data validation</li><li>Data modeling</li><li>KPI design</li><li>Retention and churn analysis</li><li>Statistical analysis</li><li>NLP and text classification</li></ul></div>
+      <div class="sk"><div class="eyebrow">03</div><h3>Healthcare</h3><ul><li>Revenue cycle</li><li>Claims and reimbursement</li><li>Patient access</li><li>Population health</li><li>HIPAA, PHIPA</li></ul></div>
+      <div class="sk"><div class="eyebrow">04</div><h3>Systems</h3><ul><li>Practo <small>hands-on</small></li><li>Paradigm <small>hands-on</small></li><li>Dentrix <small>hands-on</small></li><li>Epic, Cerner <small>familiar</small></li><li>GCP, GA4, PostHog, Sentry</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <img class="avatar rv" src="kiran-avatar.webp" alt="Kiran Kuchekar" width="320" height="320" loading="lazy">
+      <div class="eyebrow rv">About</div>
+      <p class="pull rv">Clinical training tells me what a no-show, a denied claim or a long wait costs a patient. Analytics tells me how often it happens and why.</p>
+    </div>
+    <div>
+      <p class="rv">After my Bachelor of Dental Surgery, I coordinated clinical care in India and began tracking visits, wait times and feedback in Excel. In Canada I studied health care administration and handled dental insurance claims, which showed me how much revenue depends on getting the data right the first time. Back in India I managed operations and data for a practice serving 1,200 patients a month and moved its reporting into Power BI.</p>
+      <p class="rv">I then completed an MS in Health Data Analytics at the University of North Texas with a 4.0 GPA. I am looking for Healthcare Data Analyst, Clinical Data Analyst and Revenue Cycle Analyst roles in Dallas-Fort Worth or remote.</p>
+      <div class="edu rv">
+        <div><b>MS, Health Data Analytics (STEM)</b><em>May 2026</em><span>University of North Texas, Denton, TX. GPA 4.0</span></div>
+        <div><b>Ontario College Graduate Certificate, Health Care Administration</b><em>Apr 2020</em><span>Canadore College, Ontario. GPA 3.7</span></div>
+        <div><b>Bachelor of Dental Surgery (BDS)</b><em>Apr 2016</em><span>Krishna Institute of Medical Sciences, Karad, India</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="contact" id="contact">
+    <div>
+      <div class="eyebrow rv">Contact</div>
+      <h2 class="rv">Get in touch</h2>
+      <p class="rv">Based in Dallas-Fort Worth, Texas. Open to Healthcare Data Analyst, Clinical Data Analyst and Revenue Cycle Analyst roles.</p>
+    </div>
+    <div class="clist rv">
+      <a href="mailto:kirankuchekar0@gmail.com">kirankuchekar0@gmail.com <span>Email</span></a>
+      <a href="https://www.linkedin.com/in/kirankuchekar" target="_blank" rel="noopener">linkedin.com/in/kirankuchekar <span>LinkedIn</span></a>
+      <a href="https://github.com/kirankuchekar" target="_blank" rel="noopener">github.com/kirankuchekar <span>GitHub</span></a>
+      <a href="Kiran_Kuchekar_Resume.pdf" target="_blank" rel="noopener">Resume <span>PDF</span></a>
+    </div>
+  </div>
+  <footer><span>&copy; 2026 Kiran Kuchekar</span><span>Charts and dashboard built from public CDC, NOAA and Stanford SNAP data</span></footer>
+</div>
+</main>
+
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Ask about Kiran">
+  <div class="pbox">
+    <div class="pin"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+      <input id="q" type="search" placeholder="Ask about Kiran: SQL, claims, Epic, leadership..." autocomplete="off" aria-label="Search Kiran's experience"></div>
+    <div class="sugg" id="sugg"></div>
+    <div class="res" id="res" role="listbox" aria-label="Search results"></div>
+    <div class="pfoot">Answers come only from this portfolio. Press Enter to open, Esc to close.</div>
+  </div>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Interactive heart disease dashboard">
+  <div class="win"><div class="top"><b>U.S. heart disease mortality, 2020</b><a href="heart-disease.html" target="_blank" rel="noopener">New tab</a><button type="button" id="dashClose">Close</button></div><iframe title="Interactive heart disease dashboard" loading="lazy"></iframe></div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""></div>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in"); e.target.querySelectorAll(".mask").forEach(m => m.classList.add("in")); io.unobserve(e.target);
+    if (e.target.matches(".band")) count();
+  }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  $$(".rv,figure,[data-pipe]").forEach(el => io.observe(el));
+
+  // Count-up for the numbers band
+  function count() {
+    if (reduce) return;
+    $$("[data-n]").forEach(el => {
+      const n = +el.dataset.n, dec = +(el.dataset.dec || 0), suf = el.dataset.s || "", comma = el.dataset.c;
+      const t0 = performance.now(), dur = 1500;
+      const f = v => comma ? Math.round(v).toLocaleString("en-US") : v.toFixed(dec);
+      const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+        el.textContent = f(n * e) + suf; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // Scroll-linked: progress bar, nav, hero tilt, timeline, active link
+  const nav = $("#nav"), bar = $(".progress"), por = $("#portrait"), tl = $("#tl"), jobs = $$(".job");
+  const links = $$(".nav nav a[href^='#']"), secs = links.map(a => $(a.getAttribute("href")));
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight, H = document.documentElement.scrollHeight - vh;
+    bar.style.setProperty("--sp", H > 0 ? y / H : 0);
+    nav.classList.toggle("solid", y > 20);
+    if (!reduce && por) por.style.setProperty("--py", Math.min(60, y * .12).toFixed(1) + "px");
+    const r = tl.getBoundingClientRect();
+    tl.style.setProperty("--p", Math.max(0, Math.min(1, (vh * .6 - r.top) / r.height)) * 100 + "%");
+    jobs.forEach(j => j.classList.toggle("on", j.getBoundingClientRect().top < vh * .6));
+    let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < vh * .4) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("act", i === cur));
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener("resize", frame); frame();
+
+
+  // ---------- Hiring lens ----------
+  const FIT = {
+    hda: { order: ["heart", "storm", "sentiment"], pts: [
+      "SQL, Python, Power BI and Tableau across three case studies built on public CDC, NOAA and Amazon review data",
+      "Cut monthly reporting from 1 week to 2 days by automating compilation in Excel and Power BI",
+      "Leads a 4-analyst team delivering pricing, product and growth analytics at Spex"] },
+    cda: { order: ["heart", "sentiment", "storm"], pts: [
+      "Bachelor of Dental Surgery (2016) with clinical coordination experience since 2017",
+      "Reduced emergency visits 30% by monitoring preventive care follow-ups and visit patterns",
+      "Population health case study on CDC heart disease mortality by state, sex and race/ethnicity"] },
+    rcm: { order: ["heart", "storm", "sentiment"], pts: [
+      "98% first-pass acceptance on 80 dental claims a week to Sun Life, Manulife and Green Shield",
+      "Reconciled rejected and unpaid claims with insurers to recover reimbursements",
+      "Ran operations and patient data for a practice serving 1,200 patients a month"] },
+    hba: { order: ["storm", "heart", "sentiment"], pts: [
+      "Writes ClickUp user stories and turns PostHog and Sentry findings into product decisions",
+      "Set a $20 price point from parent spend and competitor data, supporting a 5,000-user waitlist",
+      "Built Power BI usage dashboards that guided department funding at UNT"] }
+  };
+  const segBtns = $$(".seg button"), fit = $("#fit"), fitPts = $("#fitPts"), cases = $("#cases");
+  const caseEls = { heart: $("#heart"), storm: $("#storm"), sentiment: $("#sentiment") };
+  function setRole(r, push) {
+    segBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.role === r)));
+    if (r && FIT[r]) {
+      document.body.dataset.role = r;
+      fitPts.innerHTML = FIT[r].pts.map((t, i) => `<div class="pt" style="--i:${i}"><i></i>${t}</div>`).join("");
+      requestAnimationFrame(() => fit.classList.add("open"));
+      FIT[r].order.forEach((id, i) => { caseEls[id].style.order = i; caseEls[id].classList.toggle("top", i === 0); });
+      $$(".job li").forEach(li => { const hit = (li.dataset.r || "").split(" ").includes(r); li.classList.toggle("hit", hit); li.classList.toggle("dim", !hit); });
+    } else {
+      delete document.body.dataset.role; fit.classList.remove("open");
+      Object.values(caseEls).forEach((el, i) => { el.style.order = ""; el.classList.remove("top"); });
+      $$(".job li").forEach(li => li.classList.remove("hit", "dim"));
+    }
+    if (push) { const u = new URL(location.href); r ? u.searchParams.set("for", r) : u.searchParams.delete("for"); history.replaceState(null, "", u); }
+  }
+  segBtns.forEach(b => b.addEventListener("click", () => setRole(b.dataset.role, true)));
+  $("#copyLink").addEventListener("click", async e => {
+    try { await navigator.clipboard.writeText(location.href); e.target.textContent = "Link copied"; }
+    catch (_) { e.target.textContent = "Copy from the address bar"; }
+    setTimeout(() => e.target.textContent = "Copy link to this view", 2000);
+  });
+  const initial = new URL(location.href).searchParams.get("for");
+  if (initial && FIT[initial]) setRole(initial, false);
+
+  // ---------- Ask about Kiran ----------
+  const KB = [
+    { t: "SQL", k: "sql mysql bigquery query database", a: "SQL in MySQL and Google BigQuery. Used BigQuery on Google Cloud in the Red Cross storm pipeline over 2.9M NOAA records.", h: "#storm" },
+    { t: "Python", k: "python pandas nltk scikit-learn sklearn coding programming", a: "Python with pandas, NLTK and scikit-learn for the 568,454-review sentiment model; also used to clean data for Power BI at Spex.", h: "#sentiment" },
+    { t: "Power BI", k: "power bi powerbi dashboard reporting bi", a: "Power BI dashboards at Spex, UNT (usage dashboards that guided funding) and Happident, where reporting dropped from 1 week to 2 days.", h: "#experience" },
+    { t: "Tableau", k: "tableau dashboard visualization viz", a: "Built the CDC heart disease mortality dashboard in Tableau, later rebuilt as an interactive web dashboard.", h: "#heart" },
+    { t: "Claims and revenue cycle", k: "claims revenue cycle rcm billing reimbursement denial insurance payer", a: "98% first-pass acceptance on 80 dental claims a week to Sun Life, Manulife and Green Shield via Paradigm; reconciled rejected and unpaid claims.", h: "#experience" },
+    { t: "EHR and practice systems", k: "ehr emr epic cerner dentrix practo paradigm system software", a: "Hands-on with Practo, Paradigm and Dentrix. Familiar with Epic and Cerner.", h: "#skills" },
+    { t: "Leadership", k: "lead leadership team manage manager mentor", a: "Leads a 4-analyst team at Spex delivering pricing, product and growth analytics.", h: "#experience" },
+    { t: "Clinical background", k: "clinical dentist dental bds medical patient care doctor", a: "Bachelor of Dental Surgery (Apr 2016), clinical coordination from 2017 and a 2015 publication in the Journal of PEARLDENT.", h: "#about" },
+    { t: "Education", k: "education degree masters ms gpa university unt college certificate", a: "MS Health Data Analytics, University of North Texas, May 2026, GPA 4.0. Ontario College Graduate Certificate in Health Care Administration, GPA 3.7. BDS, 2016.", h: "#about" },
+    { t: "Compliance and privacy", k: "hipaa phipa coppa ferpa privacy compliance phi security", a: "HIPAA and PHIPA in healthcare work; COPPA and FERPA compliance at Spex.", h: "#skills" },
+    { t: "Population health", k: "population health public health cdc mortality heart disparities equity", a: "Heart disease case study: a 2.1x gap between Oklahoma and Minnesota, and Black adults with the highest national rate (431 vs. 326).", h: "#heart" },
+    { t: "Machine learning and NLP", k: "machine learning ml nlp model classification sentiment ai predictive", a: "Compared Logistic Regression and Naive Bayes on TF-IDF features; Logistic Regression reached 87.9% accuracy and 71% negative recall.", h: "#sentiment" },
+    { t: "Cloud and big data", k: "cloud gcp google big data spark hive hadoop dataproc etl pipeline", a: "Team pipeline on GCP Dataproc with Spark, Hive and BigQuery; Spark ran 19% faster on average than Hive.", h: "#storm" },
+    { t: "Patient retention and experience", k: "retention patient experience no-show satisfaction wait time access", a: "Grew returning patients 20% per month; cut emergency visits 30%; improved satisfaction 20% and waiting time 10%.", h: "#experience" },
+    { t: "Reporting automation", k: "automation automate reporting excel efficiency process improvement", a: "Cut monthly reporting from 1 week to 2 days by automating manual compilation in Excel and Power BI.", h: "#experience" },
+    { t: "Product and pricing analytics", k: "pricing product analytics ga4 posthog sentry growth market competitor", a: "Set a $20 price point at Spex from parent spend and competitor data; uses GA4, PostHog and Sentry for product decisions.", h: "#experience" },
+    { t: "Data quality", k: "data quality cleaning validation missing suppressed accuracy", a: "Treated 44,362 CDC-suppressed values as missing instead of filling them, and used average rates instead of sums.", h: "#heart" },
+    { t: "Business analysis", k: "business analyst ba requirements user stories stakeholder", a: "Writes ClickUp user stories at Spex; built dashboards for library leadership; JPS Health Network market analysis.", h: "#experience" },
+    { t: "Location and availability", k: "location dallas fort worth dfw texas remote relocate onsite hybrid", a: "Based in Dallas-Fort Worth, Texas. Open to roles in DFW or remote.", h: "#contact" },
+    { t: "Contact", k: "contact email reach hire linkedin github resume cv", a: "kirankuchekar0@gmail.com, linkedin.com/in/kirankuchekar and github.com/kirankuchekar. Resume available as a PDF.", h: "#contact" }
+  ];
+  const SUG = ["SQL", "Claims", "Epic", "Leadership", "Power BI", "Clinical background", "Python"];
+  const pal = $("#pal"), q = $("#q"), res = $("#res");
+  $("#sugg").innerHTML = SUG.map(x => `<button type="button">${x}</button>`).join("");
+  $$("#sugg button").forEach(b => b.addEventListener("click", () => { q.value = b.textContent; run(); q.focus(); }));
+  const esc = t => t.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  let sel = 0, hits = [];
+  function score(e, terms) {
+    const hay = (e.t + " " + e.k + " " + e.a).toLowerCase(); let sc = 0;
+    terms.forEach(w => { if ((" " + e.k + " ").includes(" " + w)) sc += 3; if (e.t.toLowerCase().includes(w)) sc += 3; if (hay.includes(w)) sc += 1; });
+    return sc;
+  }
+  function run() {
+    const terms = q.value.toLowerCase().split(/[^a-z0-9.+-]+/).filter(w => w.length > 1 && !["do","does","she","her","have","has","any","with","the","and","you","is","in","of","what","kiran","know","experience"].includes(w));
+    hits = terms.length ? KB.map(e => [score(e, terms), e]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]) : KB.slice(0, 5);
+    sel = 0;
+    const mk = t => { let o = esc(t); terms.forEach(w => { if (w.length > 2) o = o.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>"); }); return o; };
+    res.innerHTML = hits.length ? hits.map((e, i) => `<a href="${e.h}" role="option" class="${i === 0 ? "on" : ""}"><em>${e.h.slice(1)}</em><b>${esc(e.t)}</b><span>${mk(e.a)}</span></a>`).join("")
+      : `<div class="empty">Nothing on that yet. Try SQL, claims, Power BI or clinical background, or email kirankuchekar0@gmail.com.</div>`;
+    $$("#res a").forEach((a, i) => a.addEventListener("click", ev => { ev.preventDefault(); go(hits[i]); }));
+  }
+  function go(e) {
+    closePal(); const el = $(e.h); if (!el) return;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    setTimeout(() => { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }, 500);
+  }
+  function openPal() { pal.classList.add("open"); q.value = ""; run(); setTimeout(() => q.focus(), 50); }
+  function closePal() { pal.classList.remove("open"); }
+  const ao = $("#askOpen"); if (ao) ao.addEventListener("click", openPal);
+  pal.addEventListener("click", e => { if (e.target === pal) closePal(); });
+  q.addEventListener("input", run);
+  q.addEventListener("keydown", e => {
+    const items = $$("#res a");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!items.length) return;
+      sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach((a, i) => a.classList.toggle("on", i === sel)); items[sel].scrollIntoView({ block: "nearest" }); }
+    if (e.key === "Enter" && hits[sel]) { e.preventDefault(); go(hits[sel]); }
+  });
+  addEventListener("keydown", e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.classList.contains("open") ? closePal() : openPal(); }
+    if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); openPal(); }
+    if (e.key === "Escape") { closePal(); closeSheet(); }
+  });
+
+  // ---------- Dashboard sheet ----------
+  const sheet = $("#sheet"), ifr = sheet.querySelector("iframe");
+  function closeSheet() { sheet.classList.remove("open"); }
+  $("#dashOpen").addEventListener("click", () => { if (!ifr.src) ifr.src = "heart-disease.html"; sheet.classList.add("open"); });
+  $("#dashClose").addEventListener("click", closeSheet);
+  sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
+
+  // Lightbox for figures
+  const lb = $("#lb"), lbi = lb.querySelector("img");
+  $$(".frame").forEach(f => {
+    f.tabIndex = 0; f.setAttribute("role", "button"); f.setAttribute("aria-label", "Enlarge image");
+    const open = () => { lastF = f; const im = f.querySelector("img"); lbi.src = im.src; lbi.alt = im.alt; lb.classList.add("open"); };
+    f.addEventListener("click", open);
+    f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+  let lastF = null; const close = () => { if (!lb.classList.contains("open")) return; lb.classList.remove("open"); if (lastF) lastF.focus(); };
+  lb.addEventListener("click", close);
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+})();
+</script>
+</body>
+</html>
