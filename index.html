@@ -74,7 +74,7 @@ header.nav.solid{background:rgba(246,243,236,.78);backdrop-filter:saturate(180%)
 .device .bar i:nth-child(1){background:#f0a08d}.device .bar i:nth-child(2){background:#f5cf87}.device .bar i:nth-child(3){background:#9fd3bd}
 .device img{border-radius:12px}
 .caption{font-size:13.5px;color:var(--ink3);margin-top:16px;text-align:center}
-@media(max-width:960px){.device{transform:none!important}.hero{grid-template-columns:minmax(0,1fr);padding-top:120px;gap:40px}}
+@media(max-width:960px){.hero>div:first-child{display:flex;flex-direction:column}.hero>div:first-child>.eyebrow{order:3;margin:-12px 0 22px}.hero>div:first-child>h1{order:1}.hero>div:first-child>.role{order:2}.hero>div:first-child>.intro{order:4}.hero>div:first-child>.btns{order:5}.device{transform:none!important}.hero{grid-template-columns:minmax(0,1fr);padding-top:120px;gap:40px}}
 
 /* Numbers band */
 .band{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:28px 0 0}
